@@ -22,6 +22,7 @@
     "@strapi/plugin-cloud": "5.58.0",
     "@strapi/plugin-users-permissions": "5.58.0",
     "@strapi/strapi": "5.58.0",
+    "@supabase/server": "^1.9.2",
     "better-sqlite3": "12.8.0",
     "pg": "^8.23.1",
     "puppeteer": "^25.14.0",
