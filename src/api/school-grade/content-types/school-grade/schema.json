@@ -1,0 +1,37 @@
+{
+  "kind": "collectionType",
+  "collectionName": "school_grades",
+  "info": {
+    "singularName": "school-grade",
+    "pluralName": "school-grades",
+    "displayName": "School homework"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "subject": {
+      "type": "string"
+    },
+    "Task": {
+      "type": "string"
+    },
+    "day": {
+      "type": "integer",
+      "required": false,
+      "default": 0,
+      "unique": false
+    },
+    "month": {
+      "type": "integer"
+    },
+    "year": {
+      "type": "biginteger"
+    },
+    "completed": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

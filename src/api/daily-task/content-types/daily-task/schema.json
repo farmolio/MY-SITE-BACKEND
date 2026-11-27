@@ -1,0 +1,35 @@
+{
+  "kind": "collectionType",
+  "collectionName": "daily_tasks",
+  "info": {
+    "singularName": "daily-task",
+    "pluralName": "daily-tasks",
+    "displayName": "DailyTask"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "completed": {
+      "type": "boolean",
+      "default": false
+    },
+    "title": {
+      "type": "string"
+    },
+    "isImportant": {
+      "type": "boolean",
+      "default": false
+    },
+    "day": {
+      "type": "integer"
+    },
+    "month": {
+      "type": "integer"
+    },
+    "year": {
+      "type": "biginteger"
+    }
+  }
+}
