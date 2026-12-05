@@ -232,8 +232,9 @@ export default {
 
                 addVEvent({
                   uid: `hw-${row.documentId || row.id}@personal-hub`,
-                  summary: `ДЗ (${subject}): ${taskText}`,
-                  description: `Домашнее задание по предмету ${subject}`,
+                  summary: `ДЗ`,
+                  description: `(${subject}): ${taskText}:
+                   Домашнее задание по предмету ${subject}`,
                   startDate,
                   alarmType: "homework",
                 });
