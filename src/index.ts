@@ -226,35 +226,24 @@ export default {
                 const y = Number(row.year || now.getFullYear());
                 const m = Number(row.month || now.getMonth() + 1);
                 const d = Number(row.day || now.getDate());
-                const startDate = new Date(y, m - 1, d, 12, 0, 0);
+                const baseDate = new Date(y, m - 1, d, 12, 0, 0);
                 const subject = row.subject || "Предмет";
                 const taskText = row.Task || row.task || "Задание";
+                const baseId = row.documentId || row.id;
 
-                addVEvent({
-                  uid: `hw-${row.documentId || row.id}@personal-hub`,
-                  summary: `ДЗ`,
-                  description: `(${subject}): ${taskText}:
-                   Домашнее задание по предмету ${subject}`,
-                  startDate,
-                  alarmType: "homework",
-                });
-              }
+                // Если домашка на пятницу (getDay() === 5), тянем её и на субботу (+1) и воскресенье (+2)
+                const extraDays = baseDate.getDay() === 5 ? [0, 1, 2] : [0];
 
-              for (const row of hwRows || []) {
-                const y = Number(row.year || now.getFullYear());
-                const m = Number(row.month || now.getMonth() + 1);
-                const d = Number(row.day || now.getDate());
-                const startDate = new Date(y, m - 1, d, 12, 0, 0);
-                const subject = row.subject || "Предмет";
-                const taskText = row.Task || row.task || "Задание";
-
-                addVEvent({
-                  uid: `hw-${row.documentId || row.id}@personal-hub`,
-                  summary: `ДЗ (${subject}): ${taskText}`,
-                  description: `Домашнее задание по предмету ${subject}`,
-                  startDate,
-                  alarmType: "homework",
-                });
+                for (const offset of extraDays) {
+                  const targetDate = new Date(y, m - 1, d + offset, 12, 0, 0);
+                  addVEvent({
+                    uid: `hw-${baseId}-d${offset}@personal-hub`,
+                    summary: "ДЗ",
+                    description: `${subject}: ${taskText}`,
+                    startDate: targetDate,
+                    alarmType: "homework",
+                  });
+                }
               }
               break;
             } catch {}
