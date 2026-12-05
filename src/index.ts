@@ -221,6 +221,25 @@ export default {
                 .findMany({ limit: 200 });
 
               for (const row of hwRows || []) {
+                if (row.completed) continue;
+
+                const y = Number(row.year || now.getFullYear());
+                const m = Number(row.month || now.getMonth() + 1);
+                const d = Number(row.day || now.getDate());
+                const startDate = new Date(y, m - 1, d, 12, 0, 0);
+                const subject = row.subject || "Предмет";
+                const taskText = row.Task || row.task || "Задание";
+
+                addVEvent({
+                  uid: `hw-${row.documentId || row.id}@personal-hub`,
+                  summary: `ДЗ (${subject}): ${taskText}`,
+                  description: `Домашнее задание по предмету ${subject}`,
+                  startDate,
+                  alarmType: "homework",
+                });
+              }
+
+              for (const row of hwRows || []) {
                 const y = Number(row.year || now.getFullYear());
                 const m = Number(row.month || now.getMonth() + 1);
                 const d = Number(row.day || now.getDate());
