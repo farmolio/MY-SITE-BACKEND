@@ -1,0 +1,36 @@
+{
+  "kind": "collectionType",
+  "collectionName": "user_records",
+  "info": {
+    "singularName": "user-record",
+    "pluralName": "user-records",
+    "displayName": "User Record"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "scope": {
+      "type": "string"
+    },
+    "recordId": {
+      "type": "string"
+    },
+    "ownerId": {
+      "type": "string"
+    },
+    "payload": {
+      "type": "json"
+    },
+    "updatedat": {
+      "type": "time"
+    },
+    "users_permissions_user": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "user_record"
+    }
+  }
+}
