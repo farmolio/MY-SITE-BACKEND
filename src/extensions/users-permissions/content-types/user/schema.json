@@ -66,9 +66,9 @@
       "inversedBy": "users",
       "configurable": false
     },
-    "user_record": {
+    "user_records": {
       "type": "relation",
-      "relation": "oneToOne",
+      "relation": "oneToMany",
       "target": "api::user-record.user-record",
       "mappedBy": "users_permissions_user"
     }

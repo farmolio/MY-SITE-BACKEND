@@ -636,12 +636,12 @@ export interface ApiUserRecordUserRecord extends Struct.CollectionTypeSchema {
     publishedAt: Schema.Attribute.DateTime;
     recordId: Schema.Attribute.String;
     scope: Schema.Attribute.String;
-    updatedat: Schema.Attribute.Time;
+    updatedat: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     users_permissions_user: Schema.Attribute.Relation<
-      'oneToOne',
+      'manyToOne',
       'plugin::users-permissions.user'
     >;
   };
@@ -1137,8 +1137,8 @@ export interface PluginUsersPermissionsUser
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    user_record: Schema.Attribute.Relation<
-      'oneToOne',
+    user_records: Schema.Attribute.Relation<
+      'oneToMany',
       'api::user-record.user-record'
     >;
     username: Schema.Attribute.String &

@@ -24,13 +24,13 @@
       "type": "json"
     },
     "updatedat": {
-      "type": "time"
+      "type": "datetime"
     },
     "users_permissions_user": {
       "type": "relation",
-      "relation": "oneToOne",
+      "relation": "manyToOne",
       "target": "plugin::users-permissions.user",
-      "inversedBy": "user_record"
+      "inversedBy": "user_records"
     }
   }
 }
