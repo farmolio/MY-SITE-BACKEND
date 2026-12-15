@@ -71,6 +71,12 @@
       "relation": "oneToMany",
       "target": "api::user-record.user-record",
       "mappedBy": "users_permissions_user"
+    },
+    "day_strick": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::day-strick.day-strick",
+      "mappedBy": "users_permissions_user"
     }
   }
 }

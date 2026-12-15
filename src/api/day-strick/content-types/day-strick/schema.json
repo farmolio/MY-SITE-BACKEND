@@ -1,0 +1,30 @@
+{
+  "kind": "collectionType",
+  "collectionName": "day_stricks",
+  "info": {
+    "singularName": "day-strick",
+    "pluralName": "day-stricks",
+    "displayName": "day-strick"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "users_permissions_user": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "day_strick"
+    },
+    "daystrick": {
+      "type": "biginteger"
+    },
+    "lastClosedDate": {
+      "type": "date"
+    },
+    "streakStartDate": {
+      "type": "date"
+    }
+  }
+}

@@ -546,6 +546,40 @@ export interface ApiDailyTaskDailyTask extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiDayStrickDayStrick extends Struct.CollectionTypeSchema {
+  collectionName: 'day_stricks';
+  info: {
+    displayName: 'day-strick';
+    pluralName: 'day-stricks';
+    singularName: 'day-strick';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    daystrick: Schema.Attribute.BigInteger;
+    lastClosedDate: Schema.Attribute.Date;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::day-strick.day-strick'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    streakStartDate: Schema.Attribute.Date;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    users_permissions_user: Schema.Attribute.Relation<
+      'oneToOne',
+      'plugin::users-permissions.user'
+    >;
+  };
+}
+
 export interface ApiSchoolGradeSchoolGrade extends Struct.CollectionTypeSchema {
   collectionName: 'school_grades';
   info: {
@@ -1111,6 +1145,10 @@ export interface PluginUsersPermissionsUser
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    day_strick: Schema.Attribute.Relation<
+      'oneToOne',
+      'api::day-strick.day-strick'
+    >;
     email: Schema.Attribute.Email &
       Schema.Attribute.Required &
       Schema.Attribute.SetMinMaxLength<{
@@ -1164,6 +1202,7 @@ declare module '@strapi/strapi' {
       'admin::user': AdminUser;
       'api::calendar-event.calendar-event': ApiCalendarEventCalendarEvent;
       'api::daily-task.daily-task': ApiDailyTaskDailyTask;
+      'api::day-strick.day-strick': ApiDayStrickDayStrick;
       'api::school-grade.school-grade': ApiSchoolGradeSchoolGrade;
       'api::task.task': ApiTaskTask;
       'api::user-record.user-record': ApiUserRecordUserRecord;
