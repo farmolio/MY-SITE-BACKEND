@@ -77,6 +77,30 @@
       "relation": "oneToOne",
       "target": "api::day-strick.day-strick",
       "mappedBy": "users_permissions_user"
+    },
+    "calendar_events": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::calendar-event.calendar-event",
+      "mappedBy": "users_permissions_user"
+    },
+    "daily_tasks": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::daily-task.daily-task",
+      "mappedBy": "users_permissions_user"
+    },
+    "school_homeworks": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::school-grade.school-grade",
+      "mappedBy": "users_permissions_user"
+    },
+    "tasks": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::task.task",
+      "mappedBy": "users_permissions_user"
     }
   }
 }

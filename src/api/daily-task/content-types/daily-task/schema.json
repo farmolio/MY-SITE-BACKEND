@@ -30,6 +30,12 @@
     },
     "year": {
       "type": "biginteger"
+    },
+    "users_permissions_user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "daily_tasks"
     }
   }
 }
